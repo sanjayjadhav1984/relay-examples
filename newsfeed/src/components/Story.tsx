@@ -18,7 +18,7 @@ const StoryFragment = graphql`
       ...PosterBylineFragment
     }
     thumbnail {
-      url
+      ...ImageFragment @arguments(width: 400, height: 400)
     }
   }
 `;
@@ -39,7 +39,7 @@ export default function Story({story}: Props) {
       <Heading>{data.title}</Heading>
       <PosterByline poster={data.poster} />
       <Timestamp time={data.createdAt} />
-      <Image image={data.thumbnail} width={400} height={400}/>
+      <Image image={data.thumbnail} width={400} height={400} />
       <StorySummary summary={data.summary} />
     </Card>
   );
