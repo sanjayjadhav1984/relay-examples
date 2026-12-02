@@ -10,9 +10,7 @@ import type { PosterDetailsHovercardContentsBodyFragment$key } from "./__generat
 export const PosterDetailsHovercardContentsQuery = graphql`
   query PosterDetailsHovercardContentsQuery {
     node(id: "1") {
-      ... on Actor {
-        ...PosterDetailsHovercardContentsBodyFragment
-      }
+        ...PosterDetailsHovercardContentsBodyFragment @alias(as: "poster")
     }
   }
 `;
@@ -22,9 +20,10 @@ export default function PosterDetailsHovercardContents({}: {}): React.ReactEleme
     PosterDetailsHovercardContentsQuery,
     {}
   );
+  const poster = data.node?.poster;
   return (
     <div className="posterHovercard">
-      <PosterDetailsHovercardContentsBody poster={data.node} />
+      {poster != null && <PosterDetailsHovercardContentsBody poster={poster} />}
     </div>
   );
 }
