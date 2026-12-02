@@ -5,7 +5,8 @@ import { graphql } from 'relay-runtime';
 
 const NewsfeedQuery = graphql`
   query NewsfeedQuery {
-    topStory {
+    topStories{
+      id
       ...StoryFragment
     }
   }
@@ -18,12 +19,17 @@ export default function Newsfeed({}) {
     NewsfeedQuery,
     {},
   );
-  const story = data.topStory;
+  const stories = data.topStories;
   // As before:
 
   return (
     <div className="newsfeed">
-      <Story story={story} />
+      {stories.map((story) => (
+        <Story
+          key={story.id} 
+          story={story}
+        />
+      ))}
     </div>
   );
 }
