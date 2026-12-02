@@ -1,9 +1,9 @@
 import * as React from "react";
-import Image from "../src/components/Image";
+import Image from "./Image";
 import { graphql } from "relay-runtime";
 import { useFragment } from "react-relay";
 
-import type { ContactRowFragment$key } from "../src/components/__generated__/ContactRowFragment.graphql";
+import type { ContactRowFragment$key } from "./__generated__/ContactRowFragment.graphql";
 
 export type Props = {
   contact: ContactRowFragment$key;

@@ -1,9 +1,9 @@
 import * as React from "react";
 import { graphql } from "relay-runtime";
 import { useFragment } from "react-relay";
-import type { ContactsListFragment$key } from "../src/components/__generated__/ContactsListFragment.graphql";
-import Card from "../src/components/Card";
-import ContactRow from "../src/components/ContactRow";
+import type { ContactsListFragment$key } from "./__generated__/ContactsListFragment.graphql";
+import Card from "./Card";
+import ContactRow from "./ContactRow";
 
 export type Props = {
   viewer: ContactsListFragment$key;
