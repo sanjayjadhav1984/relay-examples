@@ -6,7 +6,24 @@ import StorySummary from "./StorySummary";
 import Image from "./Image";
 import Timestamp from './Timestamp';
 
+import { graphql } from 'relay-runtime';
 
+const StoryFragment = graphql`
+  fragment StoryFragment on Story {
+    title
+    summary
+    createdAt
+    poster {
+      name
+      profilePicture {
+        url
+      }
+    }
+    thumbnail {
+      url
+    }
+  }
+`;
 
 type Props = {
   story: {
@@ -20,14 +37,20 @@ type Props = {
   };
 };
 
-export default function Story({ story }: Props): React.ReactElement {
+import { useFragment } from 'react-relay';
+
+export default function Story({story}: Props) {
+  const data = useFragment(
+    StoryFragment,
+    story,
+  );
   return (
     <Card>
-      <PosterByline poster={story.poster} />
-      <Heading>{story.title}</Heading>
-      <Image image={story.thumbnail} width={400} height={400} />
-      <StorySummary summary={story.summary} />
-      <Timestamp time={story.createdAt} />
+      <Heading>{data.title}</Heading>
+      <PosterByline poster={data.poster} />
+      <Timestamp time={data.createdAt} />
+      <Image image={data.thumbnail} width={400} height={400}/>
+      <StorySummary summary={data.summary} />
     </Card>
   );
 }
