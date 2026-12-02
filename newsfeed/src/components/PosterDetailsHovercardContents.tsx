@@ -3,22 +3,29 @@ import { useLazyLoadQuery, useFragment } from "react-relay";
 import { graphql } from "relay-runtime";
 import Image from "./Image";
 import Timestamp from "./Timestamp";
-
+import {usePreloadedQuery} from 'react-relay';
+import type { PreLoadQuery } from 'react-relay';
 import type { PosterDetailsHovercardContentsQuery as QueryType } from "./__generated__/PosterDetailsHovercardContentsQuery.graphql";
 import type { PosterDetailsHovercardContentsBodyFragment$key } from "./__generated__/PosterDetailsHovercardContentsBodyFragment.graphql";
 
 export const PosterDetailsHovercardContentsQuery = graphql`
-  query PosterDetailsHovercardContentsQuery {
-    node(id: "1") {
+  query PosterDetailsHovercardContentsQuery(
+    $posterId: ID!
+  ) {
+    node(id: $posterId) {
         ...PosterDetailsHovercardContentsBodyFragment @alias(as: "poster")
     }
   }
 `;
 
-export default function PosterDetailsHovercardContents({}: {}): React.ReactElement {
-  const data = useLazyLoadQuery<QueryType>(
+export default function PosterDetailsHovercardContents({
+  queryRef,
+}: {
+  queryRef: PreLoadQuery<QueryType>,
+}): React.ReactElement {
+  const data = usePreloadedQuery<QueryType>(
     PosterDetailsHovercardContentsQuery,
-    {}
+    queryRef
   );
   const poster = data.node?.poster;
   return (
