@@ -7,6 +7,7 @@ import Image from "./Image";
 import Timestamp from './Timestamp';
 
 import { graphql } from 'relay-runtime';
+import type {StoryFragment$key} from './__generated__/StoryFragment.graphql';
 
 const StoryFragment = graphql`
   fragment StoryFragment on Story {
@@ -14,10 +15,7 @@ const StoryFragment = graphql`
     summary
     createdAt
     poster {
-      name
-      profilePicture {
-        url
-      }
+      ...PosterBylineFragment
     }
     thumbnail {
       url
@@ -26,15 +24,7 @@ const StoryFragment = graphql`
 `;
 
 type Props = {
-  story: {
-    title: string;
-    summary: string;
-    thumbnail: {
-      url: string;
-    };
-    poster: PosterBylineProps["poster"];
-    createdAt: string;
-  };
+  story: StoryFragment$key;
 };
 
 import { useFragment } from 'react-relay';
